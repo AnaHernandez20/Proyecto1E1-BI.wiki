@@ -27,6 +27,16 @@ En general, los datos que tenemos tienen opiniones con extensión similar y hace
 - La longitud de los textos se encuentra balanceada, mas no la cantidad de textos por ODS. 
 - La cantidad de opiniones por ODS está desbalanceada. Claramente, hay muchas más opiniones de las ODS 4 y 3 en comparación con la ODS 1. De hecho, la ODS 1 tiene aproximadamente la mitad de datos que la ODS 4. Para la 1 hay 505 opiniones; para la 3, 894; para la 4, 1025. Esto debe tenerse en cuenta al revisar el desempeño de los modelos.
 
+En cuanto a la calidad de los datos, encontramos los siguientes aspectos importantes:
+
+- No hay valores nulos ni cadenas vacías en labels o textos.
+- No hay duplicados parciales ni totales.
+- Todos los datos tienen una única etiqueta.
+- Todos los textos son str mientras que todos los labels son int.
+- Solo hay labels 4,3,1.
+
+Con esto podemos concluir que los datos cuentan con gran calidad y no es necesario completar valores faltantes o eliminar registros. Una vez se validó la calidad de los datos, es necesario empezar a procesar los textos de los ciudadanos.
+
 
 
 # Modelado y evaluación
