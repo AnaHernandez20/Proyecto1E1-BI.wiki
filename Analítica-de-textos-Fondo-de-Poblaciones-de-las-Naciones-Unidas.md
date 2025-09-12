@@ -35,7 +35,14 @@ En cuanto a la calidad de los datos, encontramos los siguientes aspectos importa
 - Todos los textos son str mientras que todos los labels son int.
 - Solo hay labels 4,3,1.
 
-Con esto podemos concluir que los datos cuentan con gran calidad y no es necesario completar valores faltantes o eliminar registros. Una vez se validó la calidad de los datos, es necesario empezar a procesar los textos de los ciudadanos.
+Con esto podemos concluir que los datos cuentan con gran calidad y no es necesario completar valores faltantes o eliminar registros. Una vez se validó la calidad de los datos, es necesario empezar a procesar los textos de los ciudadanos. Para esto, se llevaron a cabo los siguientes pasos:
+
+
+1. **Tokenización:** dividimos las frases o las oraciones en tokens (palabras)
+
+2. **Lematización:** llevamos cada palabra o token a su base gramatical (comimos -> comer)
+
+3. **Normalización:** aplicamos la función que reduce ruido en los tokens para poder unificar el texto
 
 
 
