@@ -4,6 +4,8 @@ En este proyecto se llevó a cabo analítica predictiva con el fin de intentar c
 
 Para esta etapa, se desarrolló un canvas model que buscaba mostar los objetivos y alcances del proyecto analítico. El canvas model desarrollado es el siguiente:
 
+#TODO
+
 # Entendimiento y preparación de los datos
 
 Se nos han compartido 2424 registros de opiniones ciudadanas sobre problemáticas sociales relacionadas con los Objetivos de Desarrollo Sostenible (ODS), etiquetados según 1 (Fin de la pobreza), 3 (Salud y bienestar) y 4 (Educación de calidad). 
@@ -35,25 +37,302 @@ En cuanto a la calidad de los datos, encontramos los siguientes aspectos importa
 - Todos los textos son str mientras que todos los labels son int.
 - Solo hay labels 4,3,1.
 
-Con esto podemos concluir que los datos cuentan con gran calidad y no es necesario completar valores faltantes o eliminar registros. Una vez se validó la calidad de los datos, es necesario empezar a procesar los textos de los ciudadanos. Para esto, se llevaron a cabo los siguientes pasos:
+Analizamos la cantidad de palabras por texto en promedio:
 
+<img width="989" height="590" alt="image" src="https://github.com/user-attachments/assets/2fff654f-4f97-497c-aad2-9b8325e423e5" />
+
+Con esto podemos concluir que los datos cuentan con gran calidad y no es necesario completar valores faltantes o eliminar registros. Una vez se validó la calidad de los datos, es necesario empezar a procesar los textos de los ciudadanos. Para esto, se llevaron a cabo los siguientes pasos:
 
 1. **Tokenización:** dividimos las frases o las oraciones en tokens (palabras)
 
+Para la tokenización se utilizó la función `.split()` de los strings en python, de esta forma pasabamos de un texto a una lista de palabras. Una vez tokenizado, se hizo una limpieza de las palabras, es decir, se eliminaron mayúsculas, signos de puntuación y se pasaron los números a palabras.
+
 2. **Lematización:** llevamos cada palabra o token a su base gramatical (comimos -> comer)
+
+Para la lematización, se utilizó la librería `spacy` en su versión `es_core_news_sm`. 
 
 3. **Normalización:** aplicamos la función que reduce ruido en los tokens para poder unificar el texto
 
+Se retiraron `stopwords` y tildes para reducir la complejidad de los textos. En este caso, se utilizó `ltk` para la normalización y la remoción de `stopwords`.
 
+Continuamos con el proceso de vectorización, que es el último paso en el preprocesamiento de textos. Este permite representar las palabras de una forma numérica, de forma que puedan ser procesados con los distintos modelos, pues no las comprenden como texto.
+
+Vectorizar, en nuestro caso, lo podemos pensar como:
+- Construir una matriz texto-término (cada palabra es un término).
+- Usar TF-IDF, que nos dice que tan relevante es la palabra para describir ese texto (opinión).
+
+Esto nos lleva a tener nuestros textos representados en valores numéricos, que pueden ser procesados por un modelo analítico.
 
 # Modelado y evaluación
+
+## Regresión logística-Ana María Hernández Lasso
+
+**¿Qué es el modelo de regresión logística?**
+
+La regresión logística es un modelo de aprendizaje supervisado que se utiliza para resolver problemas de clasificación, que es justo nuestro caso. Mientras que en la regresión lineal se busca predecir valores continuos, la regresión logística predice la probabilidad de pertenencia a una clase o categoría. 
+
+De hecho, la regresión lineal justamente regresa un valor de los números reales, mientras que la regresión logística, al hablar de probabilidades, toma valores entre 0 y 1 teniendo en cuenta las variables explicativas.
+
+En su forma más simple, la regresión logística se usa para clasificar entre dos categorías (binaria, como sí o no), pero puede extenderse a más clases, como las de la ODS: 1, 3 o 4. Esto lo hacemos con la función softmax, que ayuda a dar probabilidades a que una opinión pertenezca a cada una de las categorías y se queda con la más alta como predicción.
+
+**Justificación de la elección**
+
+He elegido un modelo de Regresión Logística por las siguientes razones:
+
+1. La regresión logística justamente está destinada a predecir probabilidades de pertenecer a una clase, que es justo lo que necesitamos para poder conocer a qué categoría de ODS puede pertecener una noticia.
+
+2. Funciona bien con alta dimensionalidad: 
+
+- La dimensionalidad es el número de variables explicativas para cada dato. En este caso, como estamos trabajando con texto y para hacer vectorización aplicamos TF-IDF, cada palabra que sea única del vocabulario de todos los documentos (del corpus) se convirtió en una variable. Como vimos, tenemos 4905 términos, por lo que cada opinión ciudadana quedó representada como un vector de 4905 dimensiones. 
+
+- El modelo de regresión logística funciona bien con alta dimensionalidad, de hecho es una opción que se acostumbra considerar al manejar TF-IDF, y puede aplicarse una técnica llamada regularización para evitar que el modelo "memorice" demasiado los datos de entrenamiento y no pueda generalizar la clasificación a nuevos casos, en caso de ser necesario (Van Otten, 2023). Así, hay solución para ese escenario. 
+
+3. En la regresión logística, para cada palabra del vocabulario se asigna un coeficiente que dice cuánto la presencia de esa palabra influye en la probabilidad de que el texto pertenezca a una categoría (ODS 1, 3 o 4). Por ejemplo, el coeficiente de "escuela" podría ser alto y positivo para el tipo de ODS 4, que es sobre Educación de Calidad, lo que sube la probabilidad de que el documento sea clasificado en ese tipo. Esto es útil para nuestro caso, ya que cada ODS se puede relacionar con distintos términos clave (por ejemplo, pobreza con ODS 1, hospital con ODS 3, escuela con ODS 4), lo que facilita interpretar por qué el modelo asigna una opinión a determinada categoría. Además, este modelo permite ver los coeficientes y ver qué palabras tienen mayor coeficiente para cada clase. 
+
+4. Este modelo puede manejar el desbalance de clases, pues recordemos que la ODS 1 tiene menos registros en comparación con los otros tipos. Esto es importante porque, si no se corrige, el modelo tendería a favorecer siempre a las clases con mayor cantidad de registros (ODS 3 y 4), clasificando mal la que tiene menos filas, y llegando a generar un sesgo, pues no se entrenó con los suficientes datos. La regresión logística lo puede manejar sin necesidad de producir opiniones genéricas para la ODS-1, esto lo explicaré a continuación:
+
+
+**¿Cómo se maneja el desbalance de la cantidad de opiniones por ODS?**
+
+El desbalance se usa con el parámetro `class_weight="balanced"` en la implementación de la regresión logística. Funciona así:
+
+- El modelo ajusta el peso de cada clase, es decir, que las clases con menos registros “valen” más durante el entrenamiento, por eso un error en ellas “pesa” más; mientras que las clases con más registros “valen” menos, y sus errores cuentan menos.
+
+- Por ejemplo, si durante la etapa de entreno el modelo se equivoca con una opinión que realmente era de ODS 1, que no tiene tanto registros, y la clasifica en otra categoría de ODS, ese error tiene un peso mayor que si el error fuera en una opinión de ODS 4. Esto permite que el modelo aprenda a prestar más atención a la clase con menos ejemplos y balancee su aprendizaje. De alguna manera, hace que el peso de los errores (catalogar mal opiniones) sea equitativo según la cantidad de registros por cada tipo. 
+
+- Básicamente, en el entrenamiento un error en ODS de tipo 1 podría contarse como “2 puntos” y uno en ODS de tipo 4 como “1 punto”, lo que se equilibra teniendo en cuenta la cantidad de registros por ODS, y así el modelo va aprendiendo.
+
+- OJO: Esto solo pasa en la etapa de entrenamiento. Durante etapas como test o en su uso real, el modelo ya aprendió con esos ajustes y ahora trata a todos los errores por igual. Solo que gracias al balance que hizo en el entrenamiento, el modelo predice mejor clases minoritarias.
+
+**Fuentes**
+- DATAtab - Español. (2023, octubre). Regresión Logística [Fácilmente explicable] [Video]. YouTube. https://www.youtube.com/watch?v=mjbWGx6Xgvg
+- Van Otten, N. (2023, febrero 22). How to implement logistic regression text classification in Python with Scikit-learn and PyTorch. Spot Intelligence. https://spotintelligence.com/2023/02/22/logistic-regression-text-classification-python
+
+## Red Neuronal - William Bayona Vergara
+
+**¿Qué es una Red Neuronal Artificial?**
+
+Una red neuronal artificial (RNA) es un modelo computacional inspirado en el funcionamiento de las neuronas del cerebro humano. Basicamente esta compuesto por capas de diferentes nodos (o neuronas) que reciben informacion y la transforman mediante funciones matematicas para entregar a futuras capas de neuronas.
+
+Cada conexion entre neuronas tiene un peso asociado que indica la importancia de la señal, este es el parametro que mediante el entrenamiento se va ajustando para minimizar el error de las predicciones.
+
+En un modelo de red neuronal simple, cada neurona se encarga de correr su propio modelo de regresion lineal, compuesto de los datos de entradas, pesos, un cesgo y una salida.
+
+La formula se ve algo asi 
+
+$$
+y = \mathbf{w}^\top \mathbf{x} + b
+$$
+
+Donde:
+
+𝑥 = vector de entrada (características)
+
+𝑤 = pesos de la neurona
+
+𝑏 = sesgo (bias)
+
+𝑦 = salida de la neurona
+
+Un modelo de red neuronal cuenta con una serie de hiperparametros que se deben estimar, y que de ellos depende la precision de los resultados. Algunos de dichos hiperparametros son:
+
+- **Tasa de Aprendizaje:** Determina la velocidad con la cual el modelo ajusta sus parametros en cada iteracion. Con una alta TA el modelo se ajusta mas rapido pero puede ser inestable. Con una baja TA el modelo le toma mas tiempo y requiere de mas datos, pero aumenta la probabilidad de encontrar un minimo global o local.
+- **Número de capas ocultas:** Determina la profundidad del modelo, lo que afecta su complejidad. Menos capas hacen un modelo mas simple y rapido, pero más capas permiten una mejor clasificación.
+- **Número de neuronas por capa:** Determina la anchura del modelo. Más neuronas por capa permiten representar mejor relaciones complejas entre los datos.
+- **Función de activación:** Como se explico anteriormente, en cada neurona se corre una regresion lineal; sin embargo para que la red aprenda de relaciones complejas es necesario incluir una funcion que introduzca no linealidad (La funcion de activación). Esto se incluye en cada neurona y se puede escoger entre varias funciones: Sigmoide, TanH, ReLu, Softmax, etc.
+- **Número de epocas (Epochs):** Es la cantidad de veces que un modelo recorre todo su conjunto de datos durante el proceso de entrenamiento. Una alta cantidad de epocas puede mejorar el rendimiento pero tambien puede traer sobreajuste.
+- **Tamaño de lote (Batch Size):** Es la cantidad de datos de entrenamiento que la red procesa antes de actualizar sus parametros. Un tamaño de lote pequeño ayuda a escapar de minimos locales, pero un tamaño de lote grande es mucho mas rapido.
+
+
+**Justificación de la elección**
+
+He elegido un modelo de Red Neuronal por las siguientes razones:
+
+1. Tiene la capacidad de aprender relaciones complejas entre las distintas palabras y con la etiqueta de clasificación, por lo que se apunta que obtenga buenos resultados.
+
+2. Existen articulos que comprueban la eficiencia de redes neuronales sobre otros modelos como SVM o Clasificacion Naive Bayes.
+
+**¿Cómo se maneja el desbalance de la cantidad de opiniones por ODS?**
+
+Segun Mateusz Buda, Maki Atsuto, Maciej A. Mazurowski (2018) el desequilibrio de clases influye perjudicialmente en el rendimiento de la clasificacion por redes neuronales. Por lo que vamos a proponer una solucion interesante al problema.
+
+Vamos a realizar aumentacion de datos para balancear las clases; y lo realizaremos de la siguiente manera.
+
+Basado en los datos actuales (ya tokenizados y limpiados) vamos a entrenar un Modelo de Cadenas de Markov, el cual captura la probabilidad de que una palabra siga a otra y permtie asi generar frases sinteticas manteniendo la coherencia del idioma.
+
+Adicional a esto, vamos a usar un diccionario de sinonimos para reemplazar palabras clave (sustantitvos, verbos y adjetivos) con el fin de no generar overfitting sobre el modelo.
+
+**Fuentes**
+- https://www.ibm.com/think/topics/neural-networks
+- https://www.ibm.com/think/topics/hyperparameter-tuning
+- https://pubmed.ncbi.nlm.nih.gov/30092410/
+- https://www.youtube.com/watch?v=E4WcBWuQQws
+
+## KNN - Juan Sebastián Ardila López
+
+El principio detrás de los métodos de vecinos más cercanos es encontrar un número predefinido de muestras de entrenamiento más cercanas en distancia al nuevo punto, y predecir la etiqueta a partir de estas. El número de muestras puede ser una constante definida por el usuario (aprendizaje k-nearest neighbor), o variar según la densidad local de los puntos (aprendizaje basado en radio). La distancia puede, en general, ser cualquier medida métrica: la distancia euclidiana estándar es la opción más común. Los métodos basados en vecinos se conocen como métodos de aprendizaje automático no generalizadores, ya que simplemente “recuerdan” todos sus datos de entrenamiento (posiblemente transformados en una estructura de indexación rápida como un Ball Tree o KD Tree).
+
+Escogí el algoritmo de KNN teniendo en cuenta las siguientes razones:
+
+1. Es un algoritmo clásico que permite llevar a cabo la clasificación de datos basado en comparar datos conocidos con los que cuenta semejanza.
+2. KNN cuenta con múltiples hiperparametros que permiten ser ajustados para encontrar la mejor configuración posible que maximiza alguna métrica que deseemos mejorar. Algunos de estos hiperparametros son : 
+
+- n_neighbors : corresponde a la cantidad de datos que vamos a tomar como vecinos para estimar a cual clase corresponde dicho dato. Por ejemplo, si tenemos 3 vecinos. Vamos a buscar los tres vecinos más cercanos y vamos a ver cual clase es mayoría en este caso. Siempre son números impares para que no haya empate entre clases binarias.
+- weights : corresponde como pesar la influencia de los vecinos. Por ejemplo, ¿Solo vamos a seleccionar la clase basada en cual clase es mayoría ? ¿O vamos a ponderar cúal clase tiene menor distancia a los datos que estamos prediciendo?
+- metric : Corresponde a formas de medir la distancia entre el punto de interés, por ejemplo, una distancia euclidiana (raiz de la suma de los cuadrados de la diferencia de cada parametro), manhatan (suma de los valores absolutos de la diferencia de cada parametro),  o coseno (compara la ortonormalidad de dos set de datos basado en sus parametros partiendo de la definición del producto punto).
+
+3. Es un modelo de fácil interpretación, se puede describir ante el negocio que está haciendo el algoritmo.
+
+4. El reentrenamiento repetitivo es sencillo, no tiene un gran costo computacional hacer ajustes al modelo y este es uno de los deseos del negocio (descrito en la entrega 2).
+
+Fuentes:
+
+* Scikit-learn developers. (2025). 1.6. Nearest Neighbors. scikit-learn. Recuperado el 11 de septiembre de 2025, de https://scikit-learn.org/stable/modules/neighbors.html
+
+* Codigo Maquina. (2022, 7 de febrero). 3 Tipos de Distancias para Técnicas de Clustering con Python: Euclidiana, Chebyshev y Manhattan [Video]. YouTube. http://youtube.com/watch?v=1g49iwKrV-U
+
+* Codigo Maquina. (2024, 11 de diciembre). Qué es la Similitud Coseno: Usos Prácticos en Machine Learning con Python [Video]. YouTube. https://www.youtube.com/watch?v=cPFaMiGk5J0
+
 # Resultados
+
 ## Descripción de los resultados obtenidos
+
+En esta sección analizaremos los resultados obtenidos por cada uno de los modelos
+
+### Regresión logística
+
+#### Matriz de confusión
+
+<img width="652" height="638" alt="image" src="https://github.com/user-attachments/assets/0b620907-86ac-4022-bc7d-eda469f5a899" />
+
+
+#### Métricas
+
+| | **precision** | **recall** | **f1-score** | **support** |
+| :--- | :---: | :---: | :---: | :---: |
+| **1** | 0.960 | 0.950 | 0.955 | 101 |
+| **3** | 0.967 | 0.972 | 0.969 | 179 |
+| **4** | 0.980 | 0.980 | 0.980 | 205 |
+| | | | | |
+| **accuracy** | | | 0.971 | 485 |
+| **macro avg**| 0.969 | 0.968 | 0.968 | 485 |
+| **weighted avg**| 0.971 | 0.971 | 0.971 | 485 |
+
+### Redes Neuronales
+#### Matriz de confusión
+
+<img width="652" height="636" alt="image" src="https://github.com/user-attachments/assets/6f92f360-2179-4184-952b-54b910a2abb5" />
+
+
+#### Métricas
+
+| | **precision** | **recall** | **f1-score** | **support** |
+| :--- | :---: | :---: | :---: | :---: |
+| **1** | 0.956 | 0.861 | 0.906 | 101 |
+| **3** | 0.907 | 0.927 | 0.917 | 179 |
+| **4** | 0.938 | 0.966 | 0.952 | 205 |
+| | | | | |
+| **accuracy** | | | 0.930 | 485 |
+| **macro avg**| 0.934 | 0.918 | 0.925 | 485 |
+| **weighted avg**| 0.931 | 0.930 | 0.930 | 485 |
+
+### KNN
+#### Matriz de confusión
+
+<img width="652" height="636" alt="image" src="https://github.com/user-attachments/assets/7a51e297-1998-4dd7-8062-25255de818af" />
+
+#### Métricas
+
+| | **precision** | **recall** | **f1-score** | **support** |
+| :--- | :---: | :---: | :---: | :---: |
+| **1** | 0.925 | 0.967 | 0.945 | 152 |
+| **3** | 0.981 | 0.963 | 0.972 | 268 |
+| **4** | 0.977 | 0.971 | 0.974 | 308 |
+| | | | | |
+| **accuracy** | | | 0.967 | 728 |
+| **macro avg**| 0.961 | 0.967 | 0.964 | 728 |
+| **weighted avg**| 0.968 | 0.967 | 0.967 | 728 |
+
+## Modelo seleccionados
+
+Tras analizar los resultados de las métricas, se selecciona el modelo de regresión logística como modelo final a presentar ante el Fondo de Poblaciones de Naciones Unidas.
+
+## Análisis de métricas ante el modelo seleccionado
+
+**Interpretación de la matriz de confusión**
+- Primero, hay que tener muy claro que la matriz de confusión es una tabla que compara las predicciones que hizo modelo con los tipos de ODS reales.
+- Para la ODS 1, 96 predicciones se hicieron correctamente como ODS 1.
+- Para la ODS 3, 174 predicciones se hicieron correctamente como ODS 3.
+- Para la ODS 4, 201 predicciones se hicieron correctamente como ODS 4.
+
+- Para la ODS 1, 4 casos fueron mal clasificados como ODS 3 y 1 caso fue mal clasificado como ODS 4.
+- Para la ODS 3, 2 casos fueron mal clasificados como ODS 1 y 3 casos fueron mal clasificados como ODS 4.
+- Para la ODS 4, 2 casos fueron mal clasificados como ODS 1 y 2 casos fueron mal clasificados como ODS 3.
+
+**Falsos negativos**
+
+Son los casos que sí eran de una clase, pero el modelo los negó, no los detectó y los puso como otra. Hubo 14 en total.
+
+- Para la ODS 1, hubo 5 falsos negativos en total (4 se fueron a ODS 3 y 1 se fue a ODS 4).
+- Para la ODS 3, hubo 5 falsos negativos en total (2 se fueron a ODS 1 y 3 se fueron a ODS 4).
+- Para la ODS 4, hubo 4 falsos negativos en total (2 se fueron a ODS 1 y 2 se fueron a ODS 3).
+
+**Falsos positivos**
+
+Son los casos que no eran de la clase, pero el modelo los marcó como si lo fueran, los dejó pasar como tal. Hubo 14 en total.
+
+- Para la ODS 1, hubo 4 falsos positivos en total (2 venían de ODS 3 y 2 de ODS 4).
+- Para la ODS 3, hubo 6 falsos positivos en total (4 venían de ODS 1 y 2 de ODS 4).
+- Para la ODS 4, hubo 4 falsos positivos en total (1 venía de ODS 1 y 3 de ODS 3).
+
+**A concluir**
+- La matriz de confusión es coherente con las métricas, ya que la mayoría de valores están en la diagonal, lo que quiere decir que la mayoría de predicciones fueron adecuadas.
+- En total se dieron 14 errores y se clasificaron adecuadamente 471 casos. Es decir, el modelo alcanzó un 97.1% de acierto en el conjunto de prueba. Esto nos dice que hubo muy pocos fallos en la clasificación.
+
 ## Análisis de palabras identificadas
-## Resultados datos de prueba
+
+#TODO
+
+## Predicciones datos de prueba
+
+En el siguiente excel se encuentran los datos de prueba junto a los labels predichos por el modelo:
+
+#TODO
+
 ## Video análisis
+
+#TODO
+
 # Trabajo en equipo
+
 ## Roles de trabajo
+
+Los roles de trabajo se distribuyeron de la siguiente forma:
+
+1. Ana María Hernández Lasso: Líder del proyecto, Líder de datos
+2. William Andrés Bayona Vergara: Líder de negocio
+3. Juan Sebastián Ardila López: Líder de analítica
+
 ## Tiempo trabajado
+
+En esta sección, cada uno de los integrantes del grupo reporta el tiempo dedicado al proyecto:
+
+1. Ana María Hernández Lasso:
+2. William Andrés Bayona Vergara:
+3. Juan Sebastián Ardila López: 3-4 horas
+
 ## Uso de IA 
+
+En esta sección, cada uno de los integrantes del grupo reporta el uso que le dio a IA's generativas para la construcción de este proyecto:
+
+1. Ana María Hernández Lasso:
+2. William Andrés Bayona Vergara:
+3. Juan Sebastián Ardila López: Se utilizó Gemini 2.5 Pro para mejorar la redacción de markdowns en el jupyter notebook. Adicionalmente, se le solicitaron fuentes que arrojaran explicaciones sobre como funciona KNN, arrojando la documentación de sklearn y videos de divulgación científica. Por último, se consultó en esta misma IA cómo hacer un GridSearch para maximizar el desempeño de KNN en cuanto a F1-score basado en modificación de hiperparámetros, y adicionalmente solicitando información sobre los hiperparámetros a variar.
+
 ## Distribución de puntos
+
+De acuerdo con los aportes realizados por cada uno de los integrantes del equipo y de común acuerdo, se distribuyeron cien puntos de la siguiente forma:
+
+1. Ana María Hernández Lasso:
+2. William Andrés Bayona Vergara:
+3. Juan Sebastián Ardila López:
