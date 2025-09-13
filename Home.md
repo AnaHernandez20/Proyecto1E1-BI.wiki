@@ -397,8 +397,8 @@ De este analisis realizado se puede concluir que:
 
 ## Predicciones datos de prueba
 
-En el siguiente excel se encuentran los datos de prueba junto a los labels predichos por el modelo:
-C:\Users\ASUS\OneDrive - Universidad de los andes\College\10. Tenth Semester Stuff\BI\Proyecto1E1-BI\datosValidacion.csv
+En el siguiente Excel se encuentran los datos de prueba junto a los labels predichos por el modelo:
+[Datos Validacion](https://github.com/AnaHernandez20/Proyecto1E1-BI/blob/main/resultados_modelos_clasificacion_ODS.xlsx)
 
 
 ## Video análisis
