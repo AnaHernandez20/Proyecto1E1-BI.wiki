@@ -211,25 +211,7 @@ En esta sección analizaremos los resultados obtenidos por cada uno de los model
 
 #### Métricas
 
-| | **precision** | **recall** | **f1-score** | **support** |
-| :--- | :---: | :---: | :---: | :---: |
-| **1** | 0.960 | 0.950 | 0.955 | 101 |
-| **3** | 0.967 | 0.972 | 0.969 | 179 |
-| **4** | 0.980 | 0.980 | 0.980 | 205 |
-| | | | | |
-| **accuracy** | | | 0.971 | 485 |
-| **macro avg**| 0.969 | 0.968 | 0.968 | 485 |
-| **weighted avg**| 0.971 | 0.971 | 0.971 | 485 |
-
-### Redes Neuronales
-#### Matriz de confusión
-
-<img width="652" height="636" alt="image" src="https://github.com/user-attachments/assets/6f92f360-2179-4184-952b-54b910a2abb5" />
-
-
-#### Métricas
-
-  | precision | recall | f1-score | support
+  | **precision** | **recall** | **f1-score** | **support**
 -- | -- | -- | -- | --
 1 | 0.962 | 0.911 | 0.936 | 56
 3 | 0.941 | 1.000 | 0.970 | 80
@@ -239,23 +221,42 @@ accuracy |   |   | 0.963 | 243
 macro avg | 0.961 | 0.958 | 0.959 | 243
 weighted avg | 0.964 | 0.963 | 0.963 | 243
 
+### Redes Neuronales
+#### Matriz de confusión
+
+<img width="769" height="455" alt="image" src="https://github.com/user-attachments/assets/8d4fafb1-a23d-4d1f-ab8a-00ebad838814" />
+
+
+#### Métricas
+
+  | **precision** | **recall** | **f1-score** | **support**
+-- | -- | -- | -- | --
+1 | 0.906 | 0.857 | 0.881 | 56
+3 | 0.962 | 0.950 | 0.956 | 80
+4 | 0.955 | 0.991 | 0.972 | 107
+  |   |   |   |  
+accuracy |   |   | 0.947 | 243
+macro avg | 0.941 | 0.933 | 0.936 | 243
+weighted avg | 0.946 | 0.947 | 0.946 | 243
+
 
 ### KNN
 #### Matriz de confusión
 
-<img width="652" height="636" alt="image" src="https://github.com/user-attachments/assets/7a51e297-1998-4dd7-8062-25255de818af" />
+<img width="542" height="455" alt="image" src="https://github.com/user-attachments/assets/60e45fa2-dbe1-43a2-9b09-701055bf0080" />
 
 #### Métricas
 
-| | **precision** | **recall** | **f1-score** | **support** |
-| :--- | :---: | :---: | :---: | :---: |
-| **1** | 0.925 | 0.967 | 0.945 | 152 |
-| **3** | 0.981 | 0.963 | 0.972 | 268 |
-| **4** | 0.977 | 0.971 | 0.974 | 308 |
-| | | | | |
-| **accuracy** | | | 0.967 | 728 |
-| **macro avg**| 0.961 | 0.967 | 0.964 | 728 |
-| **weighted avg**| 0.968 | 0.967 | 0.967 | 728 |
+  | **precision** | **recall** | **f1-score** | **support**
+-- | -- | -- | -- | --
+1 | 0.962 | 0.911 | 0.936 | 56
+3 | 0.939 | 0.963 | 0.951 | 80
+4 | 0.944 | 0.953 | 0.949 | 107
+  |   |   |   |  
+accuracy |   |   | 0.947 | 243
+macro avg | 0.949 | 0.942 | 0.945 | 243
+weighted avg | 0.947 | 0.947 | 0.946 | 243
+
 
 ## Comparacion de Resultados
 
