@@ -384,7 +384,8 @@ Aparece tambien la educación superior (universidad, superior), indicando que la
 - Implementar programas de capacitación docente, para fortalecer la enseñanza y las habilidades pedagógicas.
 - Ampliar el acceso a educación superior y técnica como metodo de reducción de desigualdades.
 
-##Conclusiones
+## Conclusiones
+
 De este analisis realizado se puede concluir que:
 
 - El modelo permite identificar qué palabras y preocupaciones son más relevantes para la población en cada ODS. Esto asegura que las estrategias se diseñen desde las necesidades reales de la comunidad.
