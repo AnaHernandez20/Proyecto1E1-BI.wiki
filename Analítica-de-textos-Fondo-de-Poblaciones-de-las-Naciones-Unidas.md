@@ -1,4 +1,4 @@
-En este proyecto se llevó a cabo analítica predictiva con el fin de intentar clasificar opiniones de la ciudadanía con los Objetivos de Desarrollo Sostenible (ODS). A contiunación se documentan las distintas etapas que se llevaron en el proceso.
+En este proyecto se llevó a cabo analítica predictiva con el fin de intentar clasificar opiniones de la ciudadanía con los Objetivos de Desarrollo Sostenible (ODS). A continuación se documentan las distintas etapas que se llevaron en el proceso.
 
 # Documentación del proceso de aprendizaje automático
 
@@ -317,7 +317,7 @@ Los roles de trabajo se distribuyeron de la siguiente forma:
 
 En esta sección, cada uno de los integrantes del grupo reporta el tiempo dedicado al proyecto:
 
-1. Ana María Hernández Lasso:
+1. Ana María Hernández Lasso: 9 horas
 2. William Andrés Bayona Vergara:
 3. Juan Sebastián Ardila López: 3-4 horas
 
