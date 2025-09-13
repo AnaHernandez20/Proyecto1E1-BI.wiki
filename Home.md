@@ -349,6 +349,7 @@ Son los casos que no eran de la clase, pero el modelo los marcó como si lo fuer
 ODS 1 - Fin de la Pobreza 
 
 <img width="636" height="350" alt="image" src="https://github.com/user-attachments/assets/653366f3-e11e-4396-a57f-72a299787c6d" />
+
 **Palabras clave más representativas:** pobreza, pobre, ingreso, hogar, privación, social, protección, familia, empleo, transferencia.
 
 Destacan términos directamente relacionados con las condiciones materiales básicas (ingreso, hogar, empleo), así como en la necesidad de mecanismos de apoyo (protección, transferencia).
@@ -362,7 +363,8 @@ También se observa una dimensión familiar y social (hogar, familia, social), l
 ODS 3 -Salud y bienestar
 
 <img width="636" height="350" alt="image" src="https://github.com/user-attachments/assets/8c730e2e-8f04-41fe-bd8c-20414aa604c2" />
-**Palabras clave más representativas:** salud, atención, médico, paciente, enfermedad, hospital, tratamiento, mental, alcohol, mortalidad.
+
+**Palabras clave más representativas:**salud, atención, médico, paciente, enfermedad, hospital, tratamiento, mental, alcohol, mortalidad.
 
 Se puede observar que se asocia salud con el acceso a atención médica (médico, hospital, tratamiento).
 Tambien se priorizan enfermedades y su impacto en la vida cotidiana (enfermedad, mortalidad, cáncer).
@@ -404,8 +406,7 @@ En el siguiente Excel se encuentran los datos de prueba junto a los labels predi
 
 
 ## Video análisis
-
-#TODO
+[Video](https://youtu.be/qeVyKmC5JdM)
 
 # Trabajo en equipo
 
