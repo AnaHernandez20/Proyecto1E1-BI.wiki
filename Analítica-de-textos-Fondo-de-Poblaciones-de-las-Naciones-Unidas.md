@@ -254,9 +254,59 @@ En esta sección analizaremos los resultados obtenidos por cada uno de los model
 | **macro avg**| 0.961 | 0.967 | 0.964 | 728 |
 | **weighted avg**| 0.968 | 0.967 | 0.967 | 728 |
 
-## Modelo seleccionados
+## Comparacion de Resultados
 
-Tras analizar los resultados de las métricas, se selecciona el modelo de regresión logística como modelo final a presentar ante el Fondo de Poblaciones de Naciones Unidas.
+En esta etapa se evaluaron tres modelos (Regresión Logística, Red Neuronal y K-Nearest Neighbors – KNN) con el fin de clasificar opiniones de la comunidad en torno a los ODS priorizados:
+
+- ODS 1: Fin de la pobreza
+- ODS 3: Salud y bienestar
+- ODS 4: Educación de calidad
+
+Dado que las clases no están distribuidas de manera uniforme entre las categorías (tenemos desbalance de clases), el análisis se centra en métricas robustas como el f1-score.
+
+1. **Regresión Logística**
+
+- Macro F1: 0.959 (el más alto entre los modelos).
+
+- ODS 1 (clase minoritaria): f1-score de 0.93, muy buen desempeño al reconocer opiniones relacionadas con pobreza.
+
+- ODS 3 y 4: f1-score cercano a 0.97, lo que refleja una clasificación casi perfecta en estas clases.
+
+- Se puede observar que este modelo logra un excelente balance entre las tres categorías, incluso en la menos representada.
+
+2. **Red Neuronal**
+
+- Macro F1: 0.917 (el más bajo).
+
+- ODS 1 (clase minoritaria): f1-score de 0.87, presenta mayor dificultad para identificar correctamente casos de pobreza, lo que es crítico al ser una problemática prioritaria.
+
+- ODS 3 y 4: f1-score de 0.93–0.95 → buen rendimiento en clases más representadas.
+
+- Este modelo aunque en promedio tiene buen desempeño, no garantiza equilibrio entre las categorías (debido a su sensibilidad ante el desbalance), lo que puede sesgar el análisis hacia los ODS más frecuentes.
+
+3. **K-Nearest Neighbors (KNN)**
+
+- Macro F1: 0.945 (intermedio).
+
+- ODS 1 (clase minoritaria): f1-score de 0.93, es sólido en la clase minoritaria, aunque ligeramente menor que Regresión Logística en las demás.
+
+- ODS 3 y 4: f1-score ~0.95, es consistente y equilibrado.
+
+- Este modelo es estable frente al desbalance, aunque menos eficiente en escalabilidad cuando crezca el volumen de datos debido a su alta complejidad computacional.
+
+## Recomendación de Modelo
+
+Se escoge **Regresión Logistica** como el modelo recomendado a utilizar, debido a que:
+- Es el que tiene mejor equilibrio entre las tres categorías (alto macro F1).
+- Tiene un excelente rendimiento en la clase minoritaria (ODS 1), la cual es importante para no invisibilizar opiniones sobre pobreza.
+- A diferencia de los demas modelos, tiene una mayor y mas sencilla interpretabilidad, lo que permite explicar de manera transparente qué palabras o expresiones influyen en la clasificación.
+
+Ya con respecto al negocio, se puede afirmar que este modelo:
+
+- Permite clasificar automáticamente nuevas opiniones de la comunidad en relación con los ODS.
+- Asegura que incluso problemáticas menos mencionadas (como la pobreza) sean correctamente identificadas.
+- Facilita orientar decisiones estratégicas y priorizar recursos en las áreas más urgentes (pobreza, salud, educación), basándose en evidencia confiable y no necesariamente balanceada.
+
 
 ## Análisis de métricas ante el modelo seleccionado
 
@@ -292,7 +342,44 @@ Son los casos que no eran de la clase, pero el modelo los marcó como si lo fuer
 
 ## Análisis de palabras identificadas
 
-#TODO
+ODS 1 - Fin de la Pobreza 
+<img width="636" height="350" alt="image" src="https://github.com/user-attachments/assets/653366f3-e11e-4396-a57f-72a299787c6d" />
+**Palabras clave más representativas:** pobreza, pobre, ingreso, hogar, privación, social, protección, familia, empleo, transferencia.
+
+Destacan términos directamente relacionados con las condiciones materiales básicas (ingreso, hogar, empleo), así como en la necesidad de mecanismos de apoyo (protección, transferencia).
+También se observa una dimensión familiar y social (hogar, familia, social), lo que indica que la comunidad percibe la pobreza no solo como un problema económico, sino como un problema que afecta la estructura familiar y la conexion social.
+
+**Posibles estrategias:**
+- Impulsar programas de transferencias económicas y subsidios focalizados hacia los hogares más vulnerables.
+- Crear estrategias de generación de empleo digno, que permitan aumentar los ingresos de forma sostenible en las familias.
+- Diseñar campañas integrales que combinen apoyo económico con acompañamiento social y familiar.
+
+ODS 3 -Salud y bienestar
+<img width="636" height="350" alt="image" src="https://github.com/user-attachments/assets/8c730e2e-8f04-41fe-bd8c-20414aa604c2" />
+**Palabras clave más representativas:** salud, atención, médico, paciente, enfermedad, hospital, tratamiento, mental, alcohol, mortalidad.
+
+Se puede observar que se asocia salud con el acceso a atención médica (médico, hospital, tratamiento).
+Tambien se priorizan enfermedades y su impacto en la vida cotidiana (enfermedad, mortalidad, cáncer).
+Aparece tambien el tema de salud mental y el impacto de las adicciones (alcohol, droga), lo que muestra problemáticas sociales de fondo. (Notece que dentro de un contexto colombiano tambien se puede interpretar droga como "Medicina" sin embargo no se aclara si estos comentarios son necesariamente de un contexto exlcusivamente colombiano)
+
+**Posibles estrategias:**
+- Ampliar la cobertura de servicios médicos primarios y garantizar disponibilidad de medicamentos.
+- Fortalecer programas de salud mental y prevención de adicciones, integrándolos a la atención comunitaria.
+- Implementar campañas de prevención y educación en salud, enfocadas en enfermedades de alto impacto (cáncer, enfermedades crónicas).
+
+ODS 4 - Educación de calidad
+<img width="636" height="350" alt="image" src="https://github.com/user-attachments/assets/cc302d4c-83c3-4143-a58c-8077f1696b87" />
+
+**Palabras clave más representativas:** educación, escuela, estudiante, docente, escolar, aprendizaje, profesor, enseñanza, formación.
+
+Se observa que la comunidad identifica la educación principalmente a través de la escuela y el rol del docente.
+Se destacan conceptos vinculados con el proceso de aprendizaje (habilidad, formación, enseñanza), lo que refleja preocupación por la calidad educativa.
+Aparece tambien la educación superior (universidad, superior), indicando que la visión de la comunidad incluye también las oportunidades de acceso a niveles más altos de formación academica.
+
+**Posibles estrategias:**
+- Mejorar la infraestructura escolar y los recursos educativos, asegurando condiciones dignas de estudio.
+- Implementar programas de capacitación docente, para fortalecer la enseñanza y las habilidades pedagógicas.
+- Ampliar el acceso a educación superior y técnica como metodo de reducción de desigualdades.
 
 ## Predicciones datos de prueba
 
