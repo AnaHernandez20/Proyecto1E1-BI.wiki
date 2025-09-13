@@ -206,7 +206,7 @@ En esta sección analizaremos los resultados obtenidos por cada uno de los model
 
 #### Matriz de confusión
 
-<img width="652" height="638" alt="image" src="https://github.com/user-attachments/assets/0b620907-86ac-4022-bc7d-eda469f5a899" />
+<img width="662" height="455" alt="image" src="https://github.com/user-attachments/assets/dec9d7d5-6607-497a-82dd-523a71c7d9e1" />
 
 
 #### Métricas
@@ -229,15 +229,16 @@ En esta sección analizaremos los resultados obtenidos por cada uno de los model
 
 #### Métricas
 
-| | **precision** | **recall** | **f1-score** | **support** |
-| :--- | :---: | :---: | :---: | :---: |
-| **1** | 0.956 | 0.861 | 0.906 | 101 |
-| **3** | 0.907 | 0.927 | 0.917 | 179 |
-| **4** | 0.938 | 0.966 | 0.952 | 205 |
-| | | | | |
-| **accuracy** | | | 0.930 | 485 |
-| **macro avg**| 0.934 | 0.918 | 0.925 | 485 |
-| **weighted avg**| 0.931 | 0.930 | 0.930 | 485 |
+  | precision | recall | f1-score | support
+-- | -- | -- | -- | --
+1 | 0.962 | 0.911 | 0.936 | 56
+3 | 0.941 | 1.000 | 0.970 | 80
+4 | 0.981 | 0.963 | 0.972 | 107
+  |   |   |   |  
+accuracy |   |   | 0.963 | 243
+macro avg | 0.961 | 0.958 | 0.959 | 243
+weighted avg | 0.964 | 0.963 | 0.963 | 243
+
 
 ### KNN
 #### Matriz de confusión
