@@ -343,6 +343,7 @@ Son los casos que no eran de la clase, pero el modelo los marcó como si lo fuer
 ## Análisis de palabras identificadas
 
 ODS 1 - Fin de la Pobreza 
+
 <img width="636" height="350" alt="image" src="https://github.com/user-attachments/assets/653366f3-e11e-4396-a57f-72a299787c6d" />
 **Palabras clave más representativas:** pobreza, pobre, ingreso, hogar, privación, social, protección, familia, empleo, transferencia.
 
@@ -355,6 +356,7 @@ También se observa una dimensión familiar y social (hogar, familia, social), l
 - Diseñar campañas integrales que combinen apoyo económico con acompañamiento social y familiar.
 
 ODS 3 -Salud y bienestar
+
 <img width="636" height="350" alt="image" src="https://github.com/user-attachments/assets/8c730e2e-8f04-41fe-bd8c-20414aa604c2" />
 **Palabras clave más representativas:** salud, atención, médico, paciente, enfermedad, hospital, tratamiento, mental, alcohol, mortalidad.
 
@@ -368,6 +370,7 @@ Aparece tambien el tema de salud mental y el impacto de las adicciones (alcohol,
 - Implementar campañas de prevención y educación en salud, enfocadas en enfermedades de alto impacto (cáncer, enfermedades crónicas).
 
 ODS 4 - Educación de calidad
+
 <img width="636" height="350" alt="image" src="https://github.com/user-attachments/assets/cc302d4c-83c3-4143-a58c-8077f1696b87" />
 
 **Palabras clave más representativas:** educación, escuela, estudiante, docente, escolar, aprendizaje, profesor, enseñanza, formación.
@@ -380,6 +383,14 @@ Aparece tambien la educación superior (universidad, superior), indicando que la
 - Mejorar la infraestructura escolar y los recursos educativos, asegurando condiciones dignas de estudio.
 - Implementar programas de capacitación docente, para fortalecer la enseñanza y las habilidades pedagógicas.
 - Ampliar el acceso a educación superior y técnica como metodo de reducción de desigualdades.
+
+##Conclusiones
+De este analisis realizado se puede concluir que:
+
+- El modelo permite identificar qué palabras y preocupaciones son más relevantes para la población en cada ODS. Esto asegura que las estrategias se diseñen desde las necesidades reales de la comunidad.
+- Al detectar patrones recurrentes en las opiniones, la organización puede orientar recursos hacia los temas de mayor impacto para la comunidad, evitando sesgos y maximizando la efectividad de sus intervenciones.
+- El modelo puede seguir procesando nuevas opiniones a futuro, permitiendo a la organización medir el efecto de sus políticas en el tiempo.
+- Las nubes de palabras y rankings de términos facilitan transmitir los hallazgos a líderes comunitarios, responsables de políticas y ciudadanos de manera clara y visual.
 
 ## Predicciones datos de prueba
 
