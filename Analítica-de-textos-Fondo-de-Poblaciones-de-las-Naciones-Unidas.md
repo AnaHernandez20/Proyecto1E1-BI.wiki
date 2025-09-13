@@ -325,7 +325,7 @@ En esta sección, cada uno de los integrantes del grupo reporta el tiempo dedica
 
 En esta sección, cada uno de los integrantes del grupo reporta el uso que le dio a IA's generativas para la construcción de este proyecto:
 
-1. Ana María Hernández Lasso:
+1. Ana María Hernández Lasso: Se empleó ChatGPT-5 para mejorar la redacción del Canvas, así como algunas oraciones de la explicación del modelo Regresión Logística y algunas frases de la presentación usada en el video. Además, se consultaron conceptos para comprender mejor el significado de las métricas del modelo. Finalmente, ayudó en la mejora de código de TF-IDF y Regresión Logística, sugiriendo ciertos parámetros e hiperparámetros que mejoraban estos procesos. Todas estas contribuciones fueron incorporadas en mi propio trabajo, verificando y ajustando los resultados para asegurar la coherencia del proyecto.
 2. William Andrés Bayona Vergara:
 3. Juan Sebastián Ardila López: Se utilizó Gemini 2.5 Pro para mejorar la redacción de markdowns en el jupyter notebook. Adicionalmente, se le solicitaron fuentes que arrojaran explicaciones sobre como funciona KNN, arrojando la documentación de sklearn y videos de divulgación científica. Por último, se consultó en esta misma IA cómo hacer un GridSearch para maximizar el desempeño de KNN en cuanto a F1-score basado en modificación de hiperparámetros, y adicionalmente solicitando información sobre los hiperparámetros a variar.
 
