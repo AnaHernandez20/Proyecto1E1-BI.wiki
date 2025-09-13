@@ -413,8 +413,8 @@ En el siguiente Excel se encuentran los datos de prueba junto a los labels predi
 
 Los roles de trabajo se distribuyeron de la siguiente forma:
 
-1. Ana María Hernández Lasso: Líder del proyecto, Líder de datos
-2. William Andrés Bayona Vergara: Líder de negocio
+1. Ana María Hernández Lasso: Líder de datos
+2. William Andrés Bayona Vergara: Líder de negocio, Líder del proyecto
 3. Juan Sebastián Ardila López: Líder de analítica
 
 ## Tiempo trabajado
@@ -422,7 +422,7 @@ Los roles de trabajo se distribuyeron de la siguiente forma:
 En esta sección, cada uno de los integrantes del grupo reporta el tiempo dedicado al proyecto:
 
 1. Ana María Hernández Lasso: 9 horas
-2. William Andrés Bayona Vergara:
+2. William Andrés Bayona Vergara: 8 horas
 3. Juan Sebastián Ardila López: 3-4 horas
 
 ## Uso de IA 
@@ -430,13 +430,13 @@ En esta sección, cada uno de los integrantes del grupo reporta el tiempo dedica
 En esta sección, cada uno de los integrantes del grupo reporta el uso que le dio a IA's generativas para la construcción de este proyecto:
 
 1. Ana María Hernández Lasso: Se empleó ChatGPT-5 para mejorar la redacción del Canvas, así como algunas oraciones de la explicación del modelo Regresión Logística y algunas frases de la presentación usada en el video. Además, se consultaron conceptos para comprender mejor el significado de las métricas del modelo. Finalmente, ayudó en la mejora de código de TF-IDF y Regresión Logística, sugiriendo ciertos parámetros e hiperparámetros que mejoraban estos procesos. Todas estas contribuciones fueron incorporadas en mi propio trabajo, verificando y ajustando los resultados para asegurar la coherencia del proyecto.
-2. William Andrés Bayona Vergara:
+2. William Andrés Bayona Vergara: Se empleo ChatGPT-5 para mejorar la redaccion de los markdowns en el Jupyter notebook. Tambien al momento de definir los hiperparametros se solicito ayuda del modelo para entender que se debe tener en cuenta. Tambien se utilizo para explicaciones sobre el funcionamiento de la red neuronal.
 3. Juan Sebastián Ardila López: Se utilizó Gemini 2.5 Pro para mejorar la redacción de markdowns en el jupyter notebook. Adicionalmente, se le solicitaron fuentes que arrojaran explicaciones sobre como funciona KNN, arrojando la documentación de sklearn y videos de divulgación científica. Por último, se consultó en esta misma IA cómo hacer un GridSearch para maximizar el desempeño de KNN en cuanto a F1-score basado en modificación de hiperparámetros, y adicionalmente solicitando información sobre los hiperparámetros a variar.
 
 ## Distribución de puntos
 
 De acuerdo con los aportes realizados por cada uno de los integrantes del equipo y de común acuerdo, se distribuyeron cien puntos de la siguiente forma:
 
-1. Ana María Hernández Lasso:
-2. William Andrés Bayona Vergara:
-3. Juan Sebastián Ardila López:
+1. Ana María Hernández Lasso: 36 puntos
+2. William Andrés Bayona Vergara: 36 puntos
+3. Juan Sebastián Ardila López: 28 puntos
