@@ -4,7 +4,7 @@ En este proyecto se llevó a cabo analítica predictiva con el fin de intentar c
 
 Para esta etapa, se desarrolló un canvas model que buscaba mostar los objetivos y alcances del proyecto analítico. El canvas model desarrollado es el siguiente:
 
-[Modelo Canvas de Proyecto 1 (PDF)](CanvasML%20v1.2.pdf)
+[Modelo Canvas de Proyecto 1: Analítica de textos (PDF)](CanvasML%20v1.2.pdf)
 
 # Entendimiento y preparación de los datos
 
