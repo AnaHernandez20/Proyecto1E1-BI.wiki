@@ -166,10 +166,10 @@ Basado en los datos actuales (ya tokenizados y limpiados) vamos a entrenar un Mo
 Adicional a esto, vamos a usar un diccionario de sinonimos para reemplazar palabras clave (sustantitvos, verbos y adjetivos) con el fin de no generar overfitting sobre el modelo.
 
 **Fuentes**
-- https://www.ibm.com/think/topics/neural-networks
-- https://www.ibm.com/think/topics/hyperparameter-tuning
-- https://pubmed.ncbi.nlm.nih.gov/30092410/
-- https://www.youtube.com/watch?v=E4WcBWuQQws
+- IBM. (s. f.). Neural networks. IBM Think. Recuperado el 10 de septiembre de 2025, de https://www.ibm.com/think/topics/neural-networks
+- IBM. (s. f.). Hyperparameter tuning. IBM Think. Recuperado el 10 de septiembre de 2025, de https://www.ibm.com/think/topics/hyperparameter-tuning
+- Goodfellow, I., Bengio, Y., & Courville, A. (2018). Deep learning. Nature Methods, 15(8), 569. https://pubmed.ncbi.nlm.nih.gov/30092410/
+- Stanford Online. (2018, 9 de julio). Introduction to neural networks and deep learning [Video]. YouTube. https://www.youtube.com/watch?v=E4WcBWuQQws
 
 ## KNN - Juan Sebastián Ardila López
 
@@ -398,8 +398,8 @@ De este analisis realizado se puede concluir que:
 ## Predicciones datos de prueba
 
 En el siguiente excel se encuentran los datos de prueba junto a los labels predichos por el modelo:
+C:\Users\ASUS\OneDrive - Universidad de los andes\College\10. Tenth Semester Stuff\BI\Proyecto1E1-BI\datosValidacion.csv
 
-#TODO
 
 ## Video análisis
 
