@@ -364,7 +364,7 @@ ODS 3 -Salud y bienestar
 
 <img width="636" height="350" alt="image" src="https://github.com/user-attachments/assets/8c730e2e-8f04-41fe-bd8c-20414aa604c2" />
 
-**Palabras clave más representativas:**salud, atención, médico, paciente, enfermedad, hospital, tratamiento, mental, alcohol, mortalidad.
+**Palabras clave más representativas:** salud, atención, médico, paciente, enfermedad, hospital, tratamiento, mental, alcohol, mortalidad.
 
 Se puede observar que se asocia salud con el acceso a atención médica (médico, hospital, tratamiento).
 Tambien se priorizan enfermedades y su impacto en la vida cotidiana (enfermedad, mortalidad, cáncer).
