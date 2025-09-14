@@ -224,20 +224,20 @@ weighted avg | 0.964 | 0.963 | 0.963 | 243
 ### Redes Neuronales
 #### Matriz de confusión
 
-<img width="769" height="455" alt="image" src="https://github.com/user-attachments/assets/8d4fafb1-a23d-4d1f-ab8a-00ebad838814" />
+<img width="694" height="455" alt="image" src="https://github.com/user-attachments/assets/348d1f0f-773b-4521-9d27-81ae52466fcb" />
 
 
 #### Métricas
 
   | **precision** | **recall** | **f1-score** | **support**
 -- | -- | -- | -- | --
-1 | 0.906 | 0.857 | 0.881 | 56
-3 | 0.962 | 0.950 | 0.956 | 80
-4 | 0.955 | 0.991 | 0.972 | 107
+1 | 0.980 | 0.857 | 0.914 | 56
+3 | 0.920 | 1.000 | 0.958 | 80
+4 | 0.972 | 0.972 | 0.972 | 107
   |   |   |   |  
-accuracy |   |   | 0.947 | 243
-macro avg | 0.941 | 0.933 | 0.936 | 243
-weighted avg | 0.946 | 0.947 | 0.946 | 243
+accuracy |   |   | 0.955 | 243
+macro avg | 0.957 | 0.943 | 0.948 | 243
+weighted avg | 0.956 | 0.955 | 0.954 | 243
 
 
 ### KNN
@@ -280,13 +280,13 @@ Dado que las clases no están distribuidas de manera uniforme entre las categor�
 
 2. **Red Neuronal**
 
-- Macro F1: 0.917 (el más bajo).
+- Macro F1: 0.955 (el más bajo).
 
-- ODS 1 (clase minoritaria): f1-score de 0.87, presenta mayor dificultad para identificar correctamente casos de pobreza, lo que es crítico al ser una problemática prioritaria.
+- ODS 1 (clase minoritaria): f1-score de 0.91, presenta un poco de dificultad para identificar correctamente casos de pobreza, lo que es crítico al ser una problemática prioritaria.
 
-- ODS 3 y 4: f1-score de 0.93–0.95 → buen rendimiento en clases más representadas.
+- ODS 3 y 4: f1-score de 0.95–0.97 → buen rendimiento en clases más representadas.
 
-- Este modelo aunque en promedio tiene buen desempeño, no garantiza equilibrio entre las categorías (debido a su sensibilidad ante el desbalance), lo que puede sesgar el análisis hacia los ODS más frecuentes.
+- Este modelo en promedio tiene buen desempeño, y no se ven tan afectado por el desbalance de clases.
 
 3. **K-Nearest Neighbors (KNN)**
 
