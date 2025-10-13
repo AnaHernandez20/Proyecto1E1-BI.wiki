@@ -447,6 +447,8 @@ De acuerdo con los aportes realizados por cada uno de los integrantes del equipo
 
 ## Documento Proyecto 1 - Analítica de Texto, Etapa 2
 
+Documento final del proyecto:
+
 [Ver PDF Etapa 2](https://github.com/AnaHernandez20/Proyecto1E1-BI/raw/main/Proyecto%201%20-%20Anal%C3%ADtica%20de%20textos.pdf)
 
 ## Link del video
