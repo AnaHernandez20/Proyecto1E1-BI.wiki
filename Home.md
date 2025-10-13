@@ -447,6 +447,7 @@ De acuerdo con los aportes realizados por cada uno de los integrantes del equipo
 
 ## Documento Proyecto 1 - Analítica de Texto, Etapa 2
 
+[Ver PDF Etapa 2](Proyecto 1 - Analítica de textos.pdf)
 
 ## Link del video
 
