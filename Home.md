@@ -463,11 +463,17 @@ Juan Sebastián Ardila López: Utilización del API de Open-AI con el modelo gpt
 
 William Bayona Vergara: Uso de Gemini 2.5 PRO para apoyo de codigo en la elaboración de componentes de la aplicación, recomendaciones de usabilidad. Mejoras en la redacción del guion del video.
 
-## Distribución de puntos
+## Distribución de puntos y horas
 
 De acuerdo con los aportes realizados por cada uno de los integrantes del equipo y de común acuerdo, se distribuyeron cien puntos de la siguiente forma:
 
 1. Ana María Hernández Lasso: 33 puntos
 2. William Andrés Bayona Vergara: 33 puntos
 3. Juan Sebastián Ardila López: 33 puntos
+
+Las horas de trabajo:
+
+1. Ana María Hernández Lasso: 8 horas
+2. William Andrés Bayona Vergara: 8 horas
+3. Juan Sebastián Ardila López: 5 horas
 
