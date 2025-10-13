@@ -441,3 +441,30 @@ De acuerdo con los aportes realizados por cada uno de los integrantes del equipo
 1. Ana María Hernández Lasso: 36 puntos
 2. William Andrés Bayona Vergara: 36 puntos
 3. Juan Sebastián Ardila López: 28 puntos
+
+
+# Etapa 2 
+
+## Documento Proyecto 1 - Analítica de Texto, Etapa 2
+
+
+## Link del video
+
+Se desarrolló un video de 5 minutos (disponible en:[ https://www.youtube.com/watch?v=ZGbR7ZtI0ro](https://www.youtube.com/watch?v=ZGbR7ZtI0ro)) que simula la interacción de un Analista de Políticas Públicas del UNFPA con la aplicación web. El video demuestra el flujo de trabajo completo, mostrando cómo el analista puede priorizar recursos y gestionar el modelo. Concluye reflexionando sobre el impacto potencial en Colombia, agilizando la toma de decisiones y alineando políticas públicas con necesidades reales.
+
+## Distribución de tareas
+
+Ana María Hernández Lasso: Utilización de ChatGPT-5 como apoyo para fragmentos específicos de código (por ejemplo, la inclusión de la probabilidad asociada por clase), así como para la revisión del pipeline y los endpoints. Se empleó para mejorar la redacción.
+
+Juan Sebastián Ardila López: Utilización del API de Open-AI con el modelo gpt-4o-mini para la generación de datos mediante prompting. Uso de Gemini 2.5 PRO para gráficas comparativas entre métricas de los modelos y corrección de errores menores de código.
+
+William Bayona Vergara: Uso de Gemini 2.5 PRO para apoyo de codigo en la elaboración de componentes de la aplicación, recomendaciones de usabilidad. Mejoras en la redacción del guion del video.
+
+## Distribución de puntos
+
+De acuerdo con los aportes realizados por cada uno de los integrantes del equipo y de común acuerdo, se distribuyeron cien puntos de la siguiente forma:
+
+1. Ana María Hernández Lasso: 33 puntos
+2. William Andrés Bayona Vergara: 33 puntos
+3. Juan Sebastián Ardila López: 33 puntos
+
